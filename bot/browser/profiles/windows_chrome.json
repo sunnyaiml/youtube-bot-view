@@ -1,0 +1,49 @@
+{
+    "platform": "Win32",
+    "ua_pattern": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{version} Safari/537.36",
+    "versions": ["119.0.6045.105", "120.0.6099.109", "121.0.6167.85", "122.0.6261.69"],
+    "screen_resolutions": [
+        [1920, 1080], [1366, 768], [2560, 1440],
+        [1536, 864], [1440, 900], [3840, 2160],
+        [1680, 1050], [1280, 720], [1600, 900]
+    ],
+    "hardware_profiles": [
+        {"cores": 4, "memory": 8},
+        {"cores": 8, "memory": 16},
+        {"cores": 6, "memory": 8},
+        {"cores": 8, "memory": 8},
+        {"cores": 12, "memory": 16},
+        {"cores": 16, "memory": 32}
+    ],
+    "gpu_configs": [
+        {"vendor": "Google Inc. (NVIDIA)", "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11 vs_5_0 ps_5_0, D3D11)"},
+        {"vendor": "Google Inc. (NVIDIA)", "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 Direct3D11 vs_5_0 ps_5_0, D3D11)"},
+        {"vendor": "Google Inc. (NVIDIA)", "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 Direct3D11 vs_5_0 ps_5_0, D3D11)"},
+        {"vendor": "Google Inc. (AMD)", "renderer": "ANGLE (AMD, AMD Radeon RX 580 Direct3D11 vs_5_0 ps_5_0, D3D11)"},
+        {"vendor": "Google Inc. (Intel)", "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 630 Direct3D11 vs_5_0 ps_5_0, D3D11)"},
+        {"vendor": "Google Inc. (Intel)", "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 Direct3D11 vs_5_0 ps_5_0, D3D11)"}
+    ],
+    "color_depths": [24, 32],
+    "taskbar_heights": {"min": 30, "max": 48},
+    "pixel_ratios": [1.0, 1.25, 1.5, 2.0],
+    "timezones": [
+        {"name": "America/New_York", "offset": -300, "languages": ["en-US", "en"]},
+        {"name": "America/Chicago", "offset": -360, "languages": ["en-US", "en"]},
+        {"name": "America/Denver", "offset": -420, "languages": ["en-US", "en"]},
+        {"name": "America/Los_Angeles", "offset": -480, "languages": ["en-US", "en"]},
+        {"name": "Europe/London", "offset": 0, "languages": ["en-GB", "en"]},
+        {"name": "Europe/Berlin", "offset": 60, "languages": ["de-DE", "de", "en"]}
+    ],
+    "fonts": [
+        "Arial", "Calibri", "Cambria", "Candara", "Comic Sans MS",
+        "Consolas", "Constantia", "Corbel", "Courier New", "Georgia",
+        "Impact", "Lucida Console", "Lucida Sans Unicode", "Microsoft Sans Serif",
+        "Palatino Linotype", "Segoe Print", "Segoe Script", "Segoe UI",
+        "Tahoma", "Times New Roman", "Trebuchet MS", "Verdana"
+    ],
+    "brands_template": [
+        {"brand": "Chromium", "version": "{major}"},
+        {"brand": "Google Chrome", "version": "{major}"},
+        {"brand": "Not?A_Brand", "version": "24"}
+    ]
+}

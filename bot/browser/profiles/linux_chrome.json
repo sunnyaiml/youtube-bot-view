@@ -1,0 +1,163 @@
+{
+    "platform": "Linux x86_64",
+    "ua_pattern": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{version} Safari/537.36",
+    "versions": [
+        "119.0.6045.105",
+        "120.0.6099.109",
+        "121.0.6167.85",
+        "122.0.6261.69"
+    ],
+    "screen_resolutions": [
+        [
+            1920,
+            1080
+        ],
+        [
+            2560,
+            1440
+        ],
+        [
+            1366,
+            768
+        ],
+        [
+            3840,
+            2160
+        ],
+        [
+            1680,
+            1050
+        ],
+        [
+            1280,
+            1024
+        ]
+    ],
+    "hardware_profiles": [
+        {
+            "cores": 4,
+            "memory": 8
+        },
+        {
+            "cores": 8,
+            "memory": 16
+        },
+        {
+            "cores": 8,
+            "memory": 8
+        },
+        {
+            "cores": 12,
+            "memory": 16
+        },
+        {
+            "cores": 16,
+            "memory": 32
+        },
+        {
+            "cores": 16,
+            "memory": 64
+        }
+    ],
+    "gpu_configs": [
+        {
+            "vendor": "Google Inc. (NVIDIA)",
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060, OpenGL 4.5)"
+        },
+        {
+            "vendor": "Google Inc. (AMD)",
+            "renderer": "ANGLE (AMD, AMD Radeon RX 580, OpenGL 4.6)"
+        },
+        {
+            "vendor": "Mesa/X.org",
+            "renderer": "Mesa Intel(R) UHD Graphics 630 (CFL GT2)"
+        },
+        {
+            "vendor": "Google Inc. (NVIDIA)",
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1080, OpenGL 4.5)"
+        }
+    ],
+    "color_depths": [
+        24,
+        32
+    ],
+    "taskbar_heights": {
+        "min": 24,
+        "max": 48
+    },
+    "pixel_ratios": [
+        1.0,
+        2.0
+    ],
+    "timezones": [
+        {
+            "name": "America/New_York",
+            "offset": -300,
+            "languages": [
+                "en-US",
+                "en"
+            ]
+        },
+        {
+            "name": "Europe/Berlin",
+            "offset": 60,
+            "languages": [
+                "de-DE",
+                "de",
+                "en"
+            ]
+        },
+        {
+            "name": "Europe/London",
+            "offset": 0,
+            "languages": [
+                "en-GB",
+                "en"
+            ]
+        },
+        {
+            "name": "Asia/Kolkata",
+            "offset": 330,
+            "languages": [
+                "en-IN",
+                "en"
+            ]
+        }
+    ],
+    "fonts": [
+        "Arial",
+        "Cantarell",
+        "Comic Sans MS",
+        "Courier New",
+        "DejaVu Sans",
+        "DejaVu Sans Mono",
+        "DejaVu Serif",
+        "Droid Sans",
+        "FreeSans",
+        "Georgia",
+        "Impact",
+        "Liberation Mono",
+        "Liberation Sans",
+        "Liberation Serif",
+        "Noto Sans",
+        "Noto Serif",
+        "Times New Roman",
+        "Ubuntu",
+        "Ubuntu Mono",
+        "Verdana"
+    ],
+    "brands_template": [
+        {
+            "brand": "Chromium",
+            "version": "{major}"
+        },
+        {
+            "brand": "Google Chrome",
+            "version": "{major}"
+        },
+        {
+            "brand": "Not?A_Brand",
+            "version": "24"
+        }
+    ]
+}

@@ -1,0 +1,1039 @@
+# Testing Framework & Strategy
+## Go Tube Personal Video Playing Site Bot — v2.0
+
+---
+
+## 1. Testing Architecture Overview
+
+The testing framework is organized in **4 layers**, each targeting a different level of confidence:
+
+```
+┌─────────────────────────────────────────────────┐
+│  Layer 4: End-to-End (E2E) Stealth Tests        │  ← Full session simulation
+├─────────────────────────────────────────────────┤
+│  Layer 3: Integration Tests                     │  ← Cross-module workflows
+├─────────────────────────────────────────────────┤
+│  Layer 2: Component Tests                       │  ← Each module in isolation
+├─────────────────────────────────────────────────┤
+│  Layer 1: Unit Tests                            │  ← Individual functions/methods
+└─────────────────────────────────────────────────┘
+```
+
+### Proposed Test Directory Structure
+
+```
+YoutubeBot/
+├── tests/
+│   ├── conftest.py              # Shared fixtures & mocks
+│   ├── unit/
+│   │   ├── test_config.py
+│   │   ├── test_fingerprint.py
+│   │   ├── test_timing.py
+│   │   ├── test_referrer.py
+│   │   └── test_behavior.py
+│   ├── component/
+│   │   ├── test_driver.py
+│   │   ├── test_detector.py
+│   │   ├── test_interaction.py
+│   │   ├── test_persistence.py
+│   │   └── test_session_warmer.py
+│   ├── integration/
+│   │   ├── test_warmup_to_playback.py
+│   │   ├── test_session_lifecycle.py
+│   │   ├── test_engagement_pipeline.py
+│   │   └── test_retry_and_proxy_rotation.py
+│   ├── e2e/
+│   │   ├── test_full_view_session.py
+│   │   ├── test_returning_user_session.py
+│   │   ├── test_stealth_detection.py
+│   │   └── test_parallel_sessions.py
+│   ├── stealth/
+│   │   ├── test_fingerprint_uniqueness.py
+│   │   ├── test_bot_detection_evasion.py
+│   │   ├── test_webdriver_flag_removal.py
+│   │   └── test_behavioral_analysis.py
+│   ├── performance/
+│   │   ├── test_memory_usage.py
+│   │   ├── test_concurrent_sessions.py
+│   │   └── test_long_running_stability.py
+│   └── reports/
+│       └── .gitkeep
+├── pytest.ini
+├── requirements-test.txt
+└── Makefile
+```
+
+---
+
+## 2. Test Dependencies
+
+### `requirements-test.txt`
+
+```
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-html>=4.1.0
+pytest-xdist>=3.5.0        # Parallel test execution
+pytest-timeout>=2.2.0       # Prevent hanging tests
+pytest-mock>=3.12.0
+pytest-asyncio>=0.23.0
+selenium>=4.15.0
+faker>=22.0.0               # Generate realistic test data
+psutil>=5.9.0               # Memory/CPU monitoring
+requests-mock>=1.11.0
+freezegun>=1.3.0            # Time mocking
+```
+
+---
+
+## 3. Shared Fixtures (`conftest.py`)
+
+```python
+import pytest
+import json
+import os
+import tempfile
+from unittest.mock import MagicMock, patch
+from faker import Faker
+
+fake = Faker()
+
+
+# ─── Browser / Driver Fixtures ───────────────────────────────────────
+
+@pytest.fixture
+def mock_driver():
+    """Mocked Selenium WebDriver for unit/component tests."""
+    driver = MagicMock()
+    driver.execute_script = MagicMock(return_value=None)
+    driver.find_element = MagicMock()
+    driver.get = MagicMock()
+    driver.current_url = "https://www.example-tube.com/watch?v=test123"
+    driver.title = "Test Video - ExampleTube"
+    driver.page_source = "<html><body>mock</body></html>"
+    return driver
+
+
+@pytest.fixture
+def real_driver():
+    """Real headless Chrome driver for integration/E2E tests.
+       Yields driver, then quits after test completes."""
+    from selenium import webdriver
+    from selenium.webdriver.chrome.options import Options
+
+    options = Options()
+    options.add_argument("--headless=new")
+    options.add_argument("--no-sandbox")
+    options.add_argument("--disable-dev-shm-usage")
+    options.add_argument("--disable-gpu")
+    driver = webdriver.Chrome(options=options)
+    driver.set_page_load_timeout(30)
+    yield driver
+    driver.quit()
+
+
+# ─── Config Fixtures ─────────────────────────────────────────────────
+
+@pytest.fixture
+def default_config():
+    """Returns a clean config dict with default values."""
+    return {
+        "target_url": "https://www.example-tube.com/watch?v=test123",
+        "watch_duration_min": 30,
+        "watch_duration_max": 120,
+        "engagement_like_chance": 30,
+        "subscribe_chance": 10,
+        "comment_chance": 5,
+        "warmup_enabled": True,
+        "warmup_video_count": 2,
+        "proxy_list": [],
+        "user_agents": [],
+        "returning_user_chance": 40,
+        "activity_level": "normal",
+    }
+
+
+# ─── Session & Cookie Fixtures ───────────────────────────────────────
+
+@pytest.fixture
+def temp_session_dir():
+    """Provides a temporary directory for session/cookie files."""
+    with tempfile.TemporaryDirectory(prefix="bot_test_") as tmpdir:
+        yield tmpdir
+
+
+@pytest.fixture
+def sample_cookies():
+    """Realistic cookie data for session persistence tests."""
+    return [
+        {"name": "VISITOR_INFO1_LIVE", "value": fake.sha1()[:16], "domain": ".example-tube.com"},
+        {"name": "PREF", "value": f"tz=America.New_York&f6={fake.random_int(1000,9999)}",
+         "domain": ".example-tube.com"},
+        {"name": "SID", "value": fake.sha256()[:40], "domain": ".google.com"},
+        {"name": "LOGIN_INFO", "value": fake.sha1(), "domain": ".example-tube.com"},
+    ]
+
+
+# ─── Fingerprint Fixtures ────────────────────────────────────────────
+
+@pytest.fixture
+def sample_fingerprint():
+    """A complete fingerprint profile for testing."""
+    return {
+        "webgl_vendor": "Google Inc. (NVIDIA)",
+        "webgl_renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11)",
+        "canvas_noise": 0.0001,
+        "audio_noise": 0.00001,
+        "hardware_concurrency": 8,
+        "device_memory": 8,
+        "languages": ["en-US", "en"],
+        "platform": "Win32",
+        "screen": {"width": 1920, "height": 1080, "avail_width": 1920, "avail_height": 1040},
+    }
+
+
+# ─── Proxy Fixtures ──────────────────────────────────────────────────
+
+@pytest.fixture
+def proxy_list():
+    """Sample proxy configurations."""
+    return [
+        {"host": "proxy1.example.com", "port": 8080, "type": "http"},
+        {"host": "proxy2.example.com", "port": 1080, "type": "socks5"},
+        {"host": "proxy3.example.com", "port": 3128, "type": "http",
+         "user": "user1", "pass": "pass1"},
+    ]
+```
+
+---
+
+## 4. Layer 1 — Unit Tests
+
+### 4.1 Fingerprint Generation (`test_fingerprint.py`)
+
+```python
+import pytest
+from bot.browser.fingerprint import FingerprintGenerator
+
+
+class TestFingerprintGeneration:
+    """Tests that each generated fingerprint is unique and internally consistent."""
+
+    def test_generates_valid_webgl_vendor(self):
+        fp = FingerprintGenerator.generate()
+        assert fp["webgl_vendor"] is not None
+        assert len(fp["webgl_vendor"]) > 0
+
+    def test_generates_valid_webgl_renderer(self):
+        fp = FingerprintGenerator.generate()
+        known_gpus = ["NVIDIA", "AMD", "Intel", "Apple", "ANGLE"]
+        assert any(gpu in fp["webgl_renderer"] for gpu in known_gpus)
+
+    def test_hardware_concurrency_in_range(self):
+        fp = FingerprintGenerator.generate()
+        assert fp["hardware_concurrency"] in [2, 4, 6, 8, 12, 16]
+
+    def test_device_memory_is_power_of_two(self):
+        fp = FingerprintGenerator.generate()
+        assert fp["device_memory"] in [2, 4, 8, 16, 32]
+
+    def test_screen_resolution_is_common(self):
+        fp = FingerprintGenerator.generate()
+        common_widths = [1366, 1440, 1536, 1920, 2560, 3840]
+        assert fp["screen"]["width"] in common_widths
+
+    def test_avail_height_less_than_full_height(self):
+        fp = FingerprintGenerator.generate()
+        assert fp["screen"]["avail_height"] < fp["screen"]["height"]
+
+    def test_languages_start_with_primary(self):
+        fp = FingerprintGenerator.generate()
+        assert len(fp["languages"]) >= 1
+        assert "-" in fp["languages"][0]  # e.g., "en-US"
+
+    def test_uniqueness_across_100_generations(self):
+        """No two fingerprints should be identical."""
+        fingerprints = [FingerprintGenerator.generate() for _ in range(100)]
+        serialized = [json.dumps(fp, sort_keys=True) for fp in fingerprints]
+        assert len(set(serialized)) == 100, "Duplicate fingerprint detected!"
+
+    def test_platform_matches_user_agent_family(self):
+        """If platform says Win32, the UA should not say Mac."""
+        fp = FingerprintGenerator.generate()
+        if fp["platform"] == "Win32":
+            assert "Mac" not in fp.get("user_agent", "")
+        elif fp["platform"] == "MacIntel":
+            assert "Windows" not in fp.get("user_agent", "")
+
+    def test_canvas_noise_within_bounds(self):
+        fp = FingerprintGenerator.generate()
+        assert 0 < fp["canvas_noise"] < 0.01
+
+    def test_audio_noise_within_bounds(self):
+        fp = FingerprintGenerator.generate()
+        assert 0 < fp["audio_noise"] < 0.001
+```
+
+### 4.2 Timing Distribution (`test_timing.py`)
+
+```python
+import pytest
+import statistics
+from bot.humanizer.timing import TimingEngine
+
+
+class TestTimingDistribution:
+    """Validates that timing values follow natural human distributions."""
+
+    def test_random_delay_within_bounds(self):
+        for _ in range(500):
+            delay = TimingEngine.random_delay(min_s=1.0, max_s=5.0)
+            assert 1.0 <= delay <= 5.0
+
+    def test_delay_distribution_is_not_uniform(self):
+        """Human delays cluster around the middle, not evenly spread."""
+        delays = [TimingEngine.random_delay(1.0, 5.0) for _ in range(1000)]
+        mid_count = sum(1 for d in delays if 2.0 <= d <= 4.0)
+        assert mid_count > 400, "Distribution seems too uniform"
+
+    def test_typing_delay_per_character(self):
+        """Typing speed should be 50-300ms per character."""
+        for _ in range(100):
+            delay = TimingEngine.typing_delay()
+            assert 0.05 <= delay <= 0.30
+
+    def test_scroll_pause_duration(self):
+        pause = TimingEngine.scroll_pause()
+        assert 0.3 <= pause <= 3.0
+
+    def test_action_schedule_spacing(self):
+        """Actions should never be scheduled < 5s apart."""
+        schedule = TimingEngine.generate_action_schedule(
+            video_duration=300, actions_per_minute=3
+        )
+        for i in range(1, len(schedule)):
+            gap = schedule[i] - schedule[i - 1]
+            assert gap >= 5.0, f"Actions too close: {gap}s apart"
+
+    def test_action_schedule_within_video_duration(self):
+        schedule = TimingEngine.generate_action_schedule(
+            video_duration=120, actions_per_minute=2
+        )
+        assert all(0 <= t <= 120 for t in schedule)
+
+    def test_no_action_in_first_3_seconds(self):
+        """Bot should never act within the first 3 seconds (suspicious)."""
+        for _ in range(50):
+            schedule = TimingEngine.generate_action_schedule(
+                video_duration=60, actions_per_minute=4
+            )
+            if schedule:
+                assert schedule[0] >= 3.0
+```
+
+### 4.3 Referrer Spoofing (`test_referrer.py`)
+
+```python
+import pytest
+from bot.humanizer.referrer import ReferrerSimulator
+
+
+class TestReferrerSimulator:
+
+    def test_google_search_referrer_format(self):
+        ref = ReferrerSimulator.generate("google_search", keyword="test video")
+        assert "google.com" in ref["url"]
+        assert ref["method"] in ["direct_nav", "search_click"]
+
+    def test_facebook_referrer_format(self):
+        ref = ReferrerSimulator.generate("facebook")
+        assert "facebook.com" in ref["url"] or "fb.com" in ref["url"]
+
+    def test_direct_traffic_has_no_referrer(self):
+        ref = ReferrerSimulator.generate("direct")
+        assert ref["url"] == "" or ref["url"] is None
+
+    def test_twitter_referrer_format(self):
+        ref = ReferrerSimulator.generate("twitter")
+        assert "t.co" in ref["url"] or "twitter.com" in ref["url"]
+
+    def test_random_source_is_valid(self):
+        """When source='random', it should pick a valid type."""
+        for _ in range(50):
+            ref = ReferrerSimulator.generate("random")
+            assert ref["source"] in [
+                "google_search", "facebook", "twitter",
+                "reddit", "direct", "suggested"
+            ]
+
+    def test_referrer_headers_are_set(self):
+        ref = ReferrerSimulator.generate("google_search")
+        assert "headers" in ref
+        if ref["url"]:
+            assert "Referer" in ref["headers"]
+```
+
+---
+
+## 5. Layer 2 — Component Tests
+
+### 5.1 Playback Detector (`test_detector.py`)
+
+```python
+import pytest
+from unittest.mock import MagicMock, call
+from bot.playback.detector import PlaybackDetector
+
+
+class TestPlaybackDetector:
+
+    @pytest.fixture
+    def detector(self, mock_driver):
+        return PlaybackDetector(mock_driver)
+
+    def test_detects_playing_state(self, detector, mock_driver):
+        mock_driver.execute_script.return_value = 4  # HAVE_ENOUGH_DATA
+        assert detector.is_playing() is True
+
+    def test_detects_buffering_state(self, detector, mock_driver):
+        mock_driver.execute_script.return_value = 2  # HAVE_CURRENT_DATA
+        assert detector.is_buffering() is True
+
+    def test_gets_current_time(self, detector, mock_driver):
+        mock_driver.execute_script.return_value = 45.7
+        assert detector.get_current_time() == pytest.approx(45.7)
+
+    def test_gets_video_duration(self, detector, mock_driver):
+        mock_driver.execute_script.return_value = 300
+        assert detector.get_duration() == 300
+
+    def test_detects_ad_overlay(self, detector, mock_driver):
+        ad_element = MagicMock()
+        mock_driver.find_element.return_value = ad_element
+        assert detector.is_ad_showing() is True
+
+    def test_no_ad_when_element_missing(self, detector, mock_driver):
+        from selenium.common.exceptions import NoSuchElementException
+        mock_driver.find_element.side_effect = NoSuchElementException()
+        assert detector.is_ad_showing() is False
+
+    def test_skip_ad_button_clicked_with_delay(self, detector, mock_driver):
+        skip_btn = MagicMock()
+        skip_btn.is_displayed.return_value = True
+        skip_btn.is_enabled.return_value = True
+        mock_driver.find_element.return_value = skip_btn
+        detector.try_skip_ad()
+        skip_btn.click.assert_called_once()
+
+    def test_buffer_compensation_extends_session(self, detector):
+        """If video buffered for 10s, session should extend by ~10s."""
+        detector.record_buffer_event(duration_seconds=10.0)
+        assert detector.get_total_buffer_compensation() == pytest.approx(10.0, abs=1.0)
+
+    def test_multiple_buffer_events_accumulate(self, detector):
+        detector.record_buffer_event(5.0)
+        detector.record_buffer_event(3.0)
+        detector.record_buffer_event(7.0)
+        assert detector.get_total_buffer_compensation() == pytest.approx(15.0, abs=1.0)
+```
+
+### 5.2 Session Persistence (`test_persistence.py`)
+
+```python
+import pytest
+import os
+import json
+from bot.session.persistence import SessionPersistence
+
+
+class TestSessionPersistence:
+
+    @pytest.fixture
+    def persistence(self, temp_session_dir):
+        return SessionPersistence(storage_dir=temp_session_dir)
+
+    def test_save_cookies(self, persistence, sample_cookies, temp_session_dir):
+        persistence.save_session("profile_001", sample_cookies)
+        files = os.listdir(temp_session_dir)
+        assert any("profile_001" in f for f in files)
+
+    def test_load_cookies_returns_saved_data(self, persistence, sample_cookies):
+        persistence.save_session("profile_002", sample_cookies)
+        loaded = persistence.load_session("profile_002")
+        assert len(loaded) == len(sample_cookies)
+        assert loaded[0]["name"] == sample_cookies[0]["name"]
+
+    def test_load_nonexistent_session_returns_none(self, persistence):
+        result = persistence.load_session("nonexistent_profile")
+        assert result is None
+
+    def test_returning_user_probability(self, persistence, sample_cookies):
+        """With 40% chance, roughly 35-45% of 1000 trials should return True."""
+        persistence.save_session("profile_003", sample_cookies)
+        results = [persistence.should_reuse_session(chance=40) for _ in range(1000)]
+        reuse_rate = sum(results) / len(results) * 100
+        assert 30 <= reuse_rate <= 50, f"Reuse rate {reuse_rate}% outside expected range"
+
+    def test_session_file_not_corrupted(self, persistence, sample_cookies):
+        persistence.save_session("profile_004", sample_cookies)
+        # Manually read the file and validate JSON
+        session_files = [f for f in os.listdir(persistence.storage_dir) if "profile_004" in f]
+        for f in session_files:
+            path = os.path.join(persistence.storage_dir, f)
+            with open(path, "r") as fh:
+                data = json.load(fh)
+                assert isinstance(data, list)
+
+    def test_expired_sessions_are_pruned(self, persistence, sample_cookies):
+        persistence.save_session("old_profile", sample_cookies)
+        persistence.prune_sessions(max_age_hours=0)  # Prune everything
+        assert persistence.load_session("old_profile") is None
+
+    def test_concurrent_save_and_load(self, persistence, sample_cookies):
+        """Save and load in rapid succession should not corrupt data."""
+        for i in range(20):
+            persistence.save_session(f"rapid_{i}", sample_cookies)
+        for i in range(20):
+            loaded = persistence.load_session(f"rapid_{i}")
+            assert loaded is not None
+```
+
+### 5.3 Engagement Interaction (`test_interaction.py`)
+
+```python
+import pytest
+from unittest.mock import MagicMock, patch
+from bot.engagement.interaction import EngagementHandler
+
+
+class TestEngagementHandler:
+
+    @pytest.fixture
+    def handler(self, mock_driver, default_config):
+        return EngagementHandler(mock_driver, default_config)
+
+    def test_like_probability_distribution(self, handler):
+        """With 30% chance, ~25-35% of 1000 attempts should trigger."""
+        results = [handler._should_engage(chance=30) for _ in range(1000)]
+        rate = sum(results) / len(results) * 100
+        assert 22 <= rate <= 38
+
+    def test_like_button_click_verified(self, handler, mock_driver):
+        like_btn = MagicMock()
+        like_btn.get_attribute.return_value = "false"  # Not yet liked
+        mock_driver.find_element.return_value = like_btn
+        handler.attempt_like()
+        like_btn.click.assert_called()
+
+    def test_already_liked_skips_click(self, handler, mock_driver):
+        like_btn = MagicMock()
+        like_btn.get_attribute.return_value = "true"  # Already liked
+        mock_driver.find_element.return_value = like_btn
+        handler.attempt_like()
+        like_btn.click.assert_not_called()
+
+    def test_subscribe_button_found_and_clicked(self, handler, mock_driver):
+        sub_btn = MagicMock()
+        sub_btn.text = "Subscribe"
+        mock_driver.find_element.return_value = sub_btn
+        handler.attempt_subscribe()
+        sub_btn.click.assert_called()
+
+    def test_already_subscribed_skips(self, handler, mock_driver):
+        sub_btn = MagicMock()
+        sub_btn.text = "Subscribed"
+        mock_driver.find_element.return_value = sub_btn
+        handler.attempt_subscribe()
+        sub_btn.click.assert_not_called()
+
+    def test_comment_uses_random_text(self, handler, mock_driver):
+        comment_box = MagicMock()
+        mock_driver.find_element.return_value = comment_box
+        handler.attempt_comment(comments_pool=["Great video!", "Nice content"])
+        comment_box.send_keys.assert_called_once()
+        submitted_text = comment_box.send_keys.call_args[0][0]
+        assert submitted_text in ["Great video!", "Nice content"]
+
+    def test_engagement_timing_after_video_start(self, handler):
+        """Engagement should not happen in the first 10 seconds."""
+        for _ in range(100):
+            wait_time = handler._random_engagement_wait(video_duration=300)
+            assert wait_time >= 10
+
+    def test_engagement_happens_before_video_end(self, handler):
+        for _ in range(100):
+            wait_time = handler._random_engagement_wait(video_duration=300)
+            assert wait_time <= 280  # At least 20s before end
+```
+
+---
+
+## 6. Layer 3 — Integration Tests
+
+### 6.1 Session Lifecycle (`test_session_lifecycle.py`)
+
+```python
+import pytest
+from bot.session.persistence import SessionPersistence
+from bot.browser.fingerprint import FingerprintGenerator
+
+
+class TestSessionLifecycle:
+    """Tests the full flow: generate fingerprint → create session → save → reload."""
+
+    def test_new_user_flow(self, temp_session_dir):
+        fp = FingerprintGenerator.generate()
+        persistence = SessionPersistence(storage_dir=temp_session_dir)
+
+        # New user — no saved session
+        assert persistence.load_session(fp["profile_id"]) is None
+
+        # Simulate session cookies after browsing
+        fake_cookies = [
+            {"name": "PREF", "value": "tz=America/Chicago", "domain": ".example-tube.com"}
+        ]
+        persistence.save_session(fp["profile_id"], fake_cookies)
+
+        # Verify reload
+        loaded = persistence.load_session(fp["profile_id"])
+        assert loaded is not None
+        assert loaded[0]["name"] == "PREF"
+
+    def test_returning_user_loads_existing_fingerprint(self, temp_session_dir):
+        fp = FingerprintGenerator.generate()
+        persistence = SessionPersistence(storage_dir=temp_session_dir)
+        persistence.save_session(fp["profile_id"], [{"name": "SID", "value": "abc123"}])
+
+        # Simulate returning user check
+        if persistence.should_reuse_session(chance=100):  # Force reuse
+            loaded = persistence.load_session(fp["profile_id"])
+            assert loaded is not None
+```
+
+### 6.2 Warmup to Playback Pipeline (`test_warmup_to_playback.py`)
+
+```python
+import pytest
+from unittest.mock import MagicMock, patch, PropertyMock
+
+
+class TestWarmupToPlayback:
+    """Validates that warmup phase correctly transitions to target video playback."""
+
+    def test_warmup_watches_correct_number_of_videos(self, mock_driver, default_config):
+        from bot.warmup.session_warmer import SessionWarmer
+
+        warmer = SessionWarmer(mock_driver, default_config)
+        warmup_videos = ["https://example-tube.com/watch?v=warm1",
+                         "https://example-tube.com/watch?v=warm2"]
+
+        with patch.object(warmer, '_watch_video') as mock_watch:
+            warmer.run_warmup(warmup_videos)
+            assert mock_watch.call_count == default_config["warmup_video_count"]
+
+    def test_warmup_generates_browsing_history(self, mock_driver, default_config):
+        from bot.warmup.session_warmer import SessionWarmer
+
+        warmer = SessionWarmer(mock_driver, default_config)
+        with patch.object(warmer, '_browse_home') as mock_browse:
+            warmer.run_warmup([])
+            mock_browse.assert_called_once()
+
+    def test_target_video_loaded_after_warmup(self, mock_driver, default_config):
+        from bot.enhanced_engine import EnhancedYouTubeViewBot
+
+        bot = EnhancedYouTubeViewBot(default_config, driver=mock_driver)
+
+        with patch.object(bot, '_warmup_phase') as mock_warmup, \
+             patch.object(bot, '_navigate_to_target') as mock_nav:
+            bot._run_session()
+            # Warmup should be called before navigation
+            assert mock_warmup.call_count == 1
+            assert mock_nav.call_count == 1
+```
+
+---
+
+## 7. Layer 4 — End-to-End & Stealth Tests
+
+### 7.1 Stealth Detection Evasion (`test_stealth_detection.py`)
+
+```python
+import pytest
+
+
+class TestStealthDetection:
+    """Run against a real headless browser to verify stealth properties."""
+
+    @pytest.mark.e2e
+    def test_webdriver_flag_not_exposed(self, real_driver):
+        real_driver.get("about:blank")
+        result = real_driver.execute_script("return navigator.webdriver")
+        assert result is False or result is None, "navigator.webdriver is exposed!"
+
+    @pytest.mark.e2e
+    def test_chrome_runtime_exists(self, real_driver):
+        """Headless Chrome should have chrome.runtime to look legit."""
+        real_driver.get("about:blank")
+        result = real_driver.execute_script("return !!window.chrome && !!window.chrome.runtime")
+        assert result is True
+
+    @pytest.mark.e2e
+    def test_plugins_are_present(self, real_driver):
+        real_driver.get("about:blank")
+        count = real_driver.execute_script("return navigator.plugins.length")
+        assert count > 0, "No plugins detected — headless giveaway"
+
+    @pytest.mark.e2e
+    def test_languages_are_set(self, real_driver):
+        real_driver.get("about:blank")
+        langs = real_driver.execute_script("return navigator.languages")
+        assert len(langs) > 0
+        assert langs[0] != ""
+
+    @pytest.mark.e2e
+    def test_webgl_renderer_not_default(self, real_driver):
+        real_driver.get("about:blank")
+        canvas = real_driver.execute_script("""
+            var c = document.createElement('canvas');
+            var gl = c.getContext('webgl');
+            if (!gl) return null;
+            var ext = gl.getExtension('WEBGL_debug_renderer_info');
+            return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : null;
+        """)
+        if canvas:
+            # Should not say "SwiftShader" (headless default)
+            assert "SwiftShader" not in canvas, "SwiftShader detected — fingerprint not applied"
+
+    @pytest.mark.e2e
+    def test_permissions_api_not_leaking(self, real_driver):
+        """Notification permission should not return 'denied' instantly (bot signal)."""
+        real_driver.get("about:blank")
+        result = real_driver.execute_script("""
+            return new Promise(resolve => {
+                navigator.permissions.query({name: 'notifications'})
+                    .then(r => resolve(r.state))
+                    .catch(() => resolve('error'));
+            });
+        """)
+        assert result != "denied", "Instant 'denied' is a bot detection signal"
+
+    @pytest.mark.e2e
+    def test_user_agent_consistency(self, real_driver):
+        """JS-reported UA should match the HTTP header UA."""
+        real_driver.get("about:blank")
+        js_ua = real_driver.execute_script("return navigator.userAgent")
+        assert "HeadlessChrome" not in js_ua, "HeadlessChrome exposed in UA string"
+
+
+class TestFingerprintUniqueness:
+    """Ensures fingerprints differ across sessions."""
+
+    @pytest.mark.e2e
+    def test_canvas_fingerprint_differs_across_sessions(self, real_driver):
+        fingerprints = []
+        for _ in range(5):
+            real_driver.get("about:blank")
+            fp = real_driver.execute_script("""
+                var c = document.createElement('canvas');
+                c.width = 200; c.height = 50;
+                var ctx = c.getContext('2d');
+                ctx.fillText('fingerprint test 🎨', 10, 30);
+                return c.toDataURL();
+            """)
+            fingerprints.append(fp)
+        unique_count = len(set(fingerprints))
+        assert unique_count >= 3, f"Only {unique_count}/5 unique canvas fingerprints"
+```
+
+### 7.2 Full View Session (`test_full_view_session.py`)
+
+```python
+import pytest
+import time
+
+
+class TestFullViewSession:
+    """End-to-end test that runs a complete bot session against a test page."""
+
+    @pytest.mark.e2e
+    @pytest.mark.timeout(120)
+    def test_complete_session_no_errors(self, default_config):
+        from bot.enhanced_engine import EnhancedYouTubeViewBot
+
+        # Point at a safe test video (not real platform)
+        default_config["target_url"] = "https://www.example-tube.com/watch?v=test_safe"
+        default_config["watch_duration_min"] = 10
+        default_config["watch_duration_max"] = 15
+        default_config["warmup_enabled"] = False
+
+        bot = EnhancedYouTubeViewBot(default_config)
+        result = bot.run()
+
+        assert result["status"] == "success"
+        assert result["watch_time"] >= 10
+        assert result["errors"] == []
+
+    @pytest.mark.e2e
+    @pytest.mark.timeout(180)
+    def test_session_with_warmup(self, default_config, temp_session_dir):
+        from bot.enhanced_engine import EnhancedYouTubeViewBot
+
+        default_config["warmup_enabled"] = True
+        default_config["warmup_video_count"] = 1
+        default_config["watch_duration_min"] = 10
+        default_config["watch_duration_max"] = 15
+        default_config["session_dir"] = temp_session_dir
+
+        bot = EnhancedYouTubeViewBot(default_config)
+        result = bot.run()
+
+        assert result["status"] == "success"
+        assert result["warmup_completed"] is True
+```
+
+---
+
+## 8. Performance & Stability Tests
+
+```python
+import pytest
+import psutil
+import os
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+
+class TestMemoryUsage:
+
+    @pytest.mark.performance
+    def test_single_session_memory_under_500mb(self, default_config):
+        process = psutil.Process(os.getpid())
+        mem_before = process.memory_info().rss / (1024 * 1024)  # MB
+
+        from bot.enhanced_engine import EnhancedYouTubeViewBot
+        default_config["watch_duration_min"] = 5
+        default_config["watch_duration_max"] = 10
+        default_config["warmup_enabled"] = False
+
+        bot = EnhancedYouTubeViewBot(default_config)
+        bot.run()
+
+        mem_after = process.memory_info().rss / (1024 * 1024)
+        mem_used = mem_after - mem_before
+        assert mem_used < 500, f"Session used {mem_used:.0f}MB (limit: 500MB)"
+
+    @pytest.mark.performance
+    def test_no_memory_leak_across_10_sessions(self, default_config):
+        """Memory should not keep growing across sequential sessions."""
+        process = psutil.Process(os.getpid())
+        memory_readings = []
+
+        from bot.enhanced_engine import EnhancedYouTubeViewBot
+        default_config["watch_duration_min"] = 3
+        default_config["watch_duration_max"] = 5
+        default_config["warmup_enabled"] = False
+
+        for i in range(10):
+            bot = EnhancedYouTubeViewBot(default_config)
+            bot.run()
+            memory_readings.append(process.memory_info().rss / (1024 * 1024))
+
+        # Memory growth from session 3 to 10 should be < 100MB
+        growth = memory_readings[-1] - memory_readings[2]
+        assert growth < 100, f"Memory grew {growth:.0f}MB over 7 sessions — possible leak"
+
+
+class TestConcurrentSessions:
+
+    @pytest.mark.performance
+    @pytest.mark.timeout(300)
+    def test_3_parallel_sessions_complete(self, default_config):
+        from bot.enhanced_engine import EnhancedYouTubeViewBot
+
+        default_config["watch_duration_min"] = 5
+        default_config["watch_duration_max"] = 10
+        default_config["warmup_enabled"] = False
+
+        results = []
+        with ThreadPoolExecutor(max_workers=3) as executor:
+            futures = []
+            for _ in range(3):
+                bot = EnhancedYouTubeViewBot(default_config.copy())
+                futures.append(executor.submit(bot.run))
+
+            for future in as_completed(futures):
+                results.append(future.result())
+
+        success_count = sum(1 for r in results if r["status"] == "success")
+        assert success_count >= 2, f"Only {success_count}/3 sessions succeeded"
+```
+
+---
+
+## 9. Behavioral Analysis Tests
+
+```python
+import pytest
+import statistics
+
+
+class TestBehavioralPatterns:
+    """Validates that the bot's behavior matches human-like patterns."""
+
+    def test_mouse_movements_are_curved(self):
+        """Mouse should not move in straight lines (bot detection signal)."""
+        from bot.humanizer.behavior import HumanActions
+
+        actions = HumanActions()
+        path = actions.generate_mouse_path(
+            start=(100, 100), end=(500, 500), steps=20
+        )
+
+        # Check that intermediate points deviate from the straight line
+        deviations = []
+        for i, (x, y) in enumerate(path[1:-1], 1):
+            t = i / (len(path) - 1)
+            expected_x = 100 + (500 - 100) * t
+            expected_y = 100 + (500 - 100) * t
+            deviation = ((x - expected_x)**2 + (y - expected_y)**2)**0.5
+            deviations.append(deviation)
+
+        avg_deviation = statistics.mean(deviations)
+        assert avg_deviation > 5.0, "Mouse path is too straight (bot-like)"
+
+    def test_scroll_speed_varies(self):
+        from bot.humanizer.behavior import HumanActions
+
+        actions = HumanActions()
+        speeds = [actions.generate_scroll_speed() for _ in range(100)]
+        std_dev = statistics.stdev(speeds)
+        assert std_dev > 10, "Scroll speed too consistent (bot-like)"
+
+    def test_action_distribution_not_periodic(self):
+        """Actions at exact intervals are a detection signal."""
+        from bot.humanizer.timing import TimingEngine
+
+        schedule = TimingEngine.generate_action_schedule(
+            video_duration=600, actions_per_minute=2
+        )
+        if len(schedule) < 3:
+            pytest.skip("Not enough actions to analyze")
+
+        intervals = [schedule[i+1] - schedule[i] for i in range(len(schedule)-1)]
+        std_dev = statistics.stdev(intervals) if len(intervals) > 1 else 0
+        assert std_dev > 2.0, "Action intervals too regular (periodic pattern detected)"
+
+    def test_watch_percentage_realistic(self):
+        """Bot should watch 40-95% of a video, not exactly 100%."""
+        from bot.humanizer.timing import TimingEngine
+
+        for _ in range(100):
+            pct = TimingEngine.random_watch_percentage()
+            assert 30 <= pct <= 98, f"Watch percentage {pct}% is unrealistic"
+```
+
+---
+
+## 10. CI/CD Configuration
+
+### `pytest.ini`
+
+```ini
+[pytest]
+testpaths = tests
+markers =
+    e2e: End-to-end tests requiring a real browser
+    performance: Performance and memory tests
+    stealth: Bot detection evasion tests
+    slow: Tests that take > 30 seconds
+
+addopts =
+    -v
+    --tb=short
+    --strict-markers
+    -p no:warnings
+
+timeout = 60
+```
+
+### `Makefile`
+
+```makefile
+.PHONY: test test-unit test-component test-integration test-e2e test-all report
+
+# Fast feedback — unit tests only (~5 seconds)
+test-unit:
+	pytest tests/unit/ -v --timeout=10
+
+# Component tests with mocks (~15 seconds)
+test-component:
+	pytest tests/component/ -v --timeout=30
+
+# Integration tests (~60 seconds)
+test-integration:
+	pytest tests/integration/ -v --timeout=60
+
+# Full E2E tests — requires Chrome (~5 minutes)
+test-e2e:
+	pytest tests/e2e/ tests/stealth/ -v -m "e2e" --timeout=180
+
+# Performance tests (~10 minutes)
+test-performance:
+	pytest tests/performance/ -v -m "performance" --timeout=600
+
+# Everything with HTML report
+test-all:
+	pytest tests/ -v --html=tests/reports/report.html --self-contained-html
+
+# Quick smoke test (unit + component)
+test:
+	pytest tests/unit/ tests/component/ -v --timeout=30 -x
+
+# Coverage report
+report:
+	pytest tests/ --cov=bot --cov-report=html:tests/reports/coverage --cov-report=term-missing
+```
+
+---
+
+## 11. Test Metrics & Coverage Targets
+
+| Module | Target Coverage | Priority |
+|--------|----------------|----------|
+| `browser/fingerprint.py` | ≥ 95% | Critical — detection evasion |
+| `humanizer/timing.py` | ≥ 90% | Critical — behavioral realism |
+| `humanizer/behavior.py` | ≥ 85% | High — mouse/scroll patterns |
+| `playback/detector.py` | ≥ 90% | Critical — core functionality |
+| `session/persistence.py` | ≥ 90% | High — session reliability |
+| `engagement/interaction.py` | ≥ 85% | Medium — engagement logic |
+| `warmup/session_warmer.py` | ≥ 80% | Medium — trust building |
+| `enhanced_engine.py` | ≥ 75% | High — orchestrator |
+| `config.py` | ≥ 95% | Low effort, high value |
+| **Overall Target** | **≥ 85%** | |
+
+---
+
+## 12. Recommended Testing Workflow
+
+**During Development (run constantly):**
+```bash
+make test          # Unit + component, ~20 seconds
+```
+
+**Before Committing:**
+```bash
+make test-integration   # Verify cross-module flows
+```
+
+**Before Release / Weekly:**
+```bash
+make test-all           # Full suite with HTML report
+make report             # Coverage analysis
+```
+
+**Monthly / After Major Changes:**
+```bash
+make test-e2e           # Real browser stealth checks
+make test-performance   # Memory leaks, concurrency
+```

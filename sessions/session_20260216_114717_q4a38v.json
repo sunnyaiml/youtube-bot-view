@@ -1,0 +1,69 @@
+{
+  "id": "session_20260216_114717_q4a38v",
+  "created": "2026-02-16T11:47:17.986789",
+  "last_used": "2026-02-16T11:48:44.511979",
+  "use_count": 2,
+  "cookies": [
+    {
+      "domain": ".youtube.com",
+      "expiry": 1805782595,
+      "httpOnly": false,
+      "name": "PREF",
+      "path": "/",
+      "sameSite": "Lax",
+      "secure": true,
+      "value": "tz=Asia.Calcutta"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1786774594,
+      "httpOnly": true,
+      "name": "VISITOR_PRIVACY_METADATA",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "CgJJThIEGgAgRA%3D%3D"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1786774518,
+      "httpOnly": true,
+      "name": "__Secure-ROLLOUT_TOKEN",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "CJLeuuGWx76-1gEQ6PjEhq7dkgMYtrvwhq7dkgM%3D"
+    },
+    {
+      "domain": ".youtube.com",
+      "httpOnly": true,
+      "name": "YSC",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "_YZkqtOU3sg"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1786774594,
+      "httpOnly": true,
+      "name": "VISITOR_INFO1_LIVE",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "VV_p4qUHSQs"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1771224317,
+      "httpOnly": true,
+      "name": "GPS",
+      "path": "/",
+      "sameSite": "Lax",
+      "secure": true,
+      "value": "1"
+    }
+  ],
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+  "url": "https://www.youtube.com/watch?v=27JacQQ0QwU"
+}

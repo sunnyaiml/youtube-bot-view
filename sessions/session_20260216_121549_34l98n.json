@@ -1,0 +1,79 @@
+{
+  "id": "session_20260216_121549_34l98n",
+  "created": "2026-02-16T12:15:49.201074",
+  "last_used": "2026-02-16T12:15:49.201074",
+  "use_count": 1,
+  "cookies": [
+    {
+      "domain": ".youtube.com",
+      "expiry": 1805784343,
+      "httpOnly": false,
+      "name": "PREF",
+      "path": "/",
+      "sameSite": "Lax",
+      "secure": true,
+      "value": "f4=4000000&tz=Asia.Calcutta"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1786776194,
+      "httpOnly": true,
+      "name": "__Secure-YNID",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "16.YT=QI05WWo6BO-XremgSGM42nvjK5aMBHlFh61WWHA_wyTiEwAdpicoVTv0_3lgWUdYV2ymkF6SNkWSNFo46PPhTyeIOi54XoUnGoiWkazFmypv_rTQ-inQszS-q7zcp-51OBf2UkU5ekgC0lGHEtjkcAcWbyIoWfYxie7PLMbUvjybQTmQwOnkRrN876jAkZKSLUwngwT_RAjvyH59oxAo6Q85LL1PtZVpPG1jigG5wXPzZzN21bJ0Utei85k89clUeyvVJkJuxtzyzn7YbI2o0K8lnPU5TLRNidXNuML2rAlEM3GhjIIyZoARxifTqPJb76NERs3I_Nu-nsrvhMfn8g"
+    },
+    {
+      "domain": ".youtube.com",
+      "httpOnly": true,
+      "name": "YSC",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "OUy50fByi88"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1786776195,
+      "httpOnly": true,
+      "name": "__Secure-ROLLOUT_TOKEN",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "CIa2_vDi86vSsgEQkIW8prTdkgMYspruprTdkgM%3D"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1786776340,
+      "httpOnly": true,
+      "name": "VISITOR_PRIVACY_METADATA",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "CgJJThIEGgAgaA%3D%3D"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1786776340,
+      "httpOnly": true,
+      "name": "VISITOR_INFO1_LIVE",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "U_i6pxfP97o"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1771225995,
+      "httpOnly": true,
+      "name": "GPS",
+      "path": "/",
+      "sameSite": "Lax",
+      "secure": true,
+      "value": "1"
+    }
+  ],
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+  "url": "https://www.youtube.com/watch?v=27JacQQ0QwU"
+}

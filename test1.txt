@@ -1,0 +1,37 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.12, pytest-9.0.2, pluggy-1.6.0
+rootdir: D:\Sunny\youtubeBot\YoutubeBot
+plugins: anyio-4.12.0
+collected 32 items
+
+tests\test_phase1_phase2.py FFFF...F........................             [100%]
+
+================================== FAILURES ===================================
+_________________________ TestJSIntegrity.test_import _________________________
+tests\test_phase1_phase2.py:15: in test_import
+    from bot.botguard.js_integrity import JSIntegrityManager
+E   ImportError: cannot import name 'JSIntegrityManager' from 'bot.botguard.js_integrity' (D:\Sunny\youtubeBot\YoutubeBot\tests\..\bot\botguard\js_integrity.py)
+__________ TestJSIntegrity.test_generates_automation_cleanup_script ___________
+tests\test_phase1_phase2.py:19: in test_generates_automation_cleanup_script
+    from bot.botguard.js_integrity import JSIntegrityManager
+E   ImportError: cannot import name 'JSIntegrityManager' from 'bot.botguard.js_integrity' (D:\Sunny\youtubeBot\YoutubeBot\tests\..\bot\botguard\js_integrity.py)
+____________ TestJSIntegrity.test_generates_proxy_injection_script ____________
+tests\test_phase1_phase2.py:27: in test_generates_proxy_injection_script
+    from bot.botguard.js_integrity import JSIntegrityManager
+E   ImportError: cannot import name 'JSIntegrityManager' from 'bot.botguard.js_integrity' (D:\Sunny\youtubeBot\YoutubeBot\tests\..\bot\botguard\js_integrity.py)
+_____________ TestJSIntegrity.test_generates_verification_script ______________
+tests\test_phase1_phase2.py:34: in test_generates_verification_script
+    from bot.botguard.js_integrity import JSIntegrityManager
+E   ImportError: cannot import name 'JSIntegrityManager' from 'bot.botguard.js_integrity' (D:\Sunny\youtubeBot\YoutubeBot\tests\..\bot\botguard\js_integrity.py)
+_______________ TestTokenHandler.test_generates_monitor_script ________________
+tests\test_phase1_phase2.py:66: in test_generates_monitor_script
+    script = handler.get_monitor_script()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'TokenHandler' object has no attribute 'get_monitor_script'
+=========================== short test summary info ===========================
+FAILED tests/test_phase1_phase2.py::TestJSIntegrity::test_import - ImportErro...
+FAILED tests/test_phase1_phase2.py::TestJSIntegrity::test_generates_automation_cleanup_script
+FAILED tests/test_phase1_phase2.py::TestJSIntegrity::test_generates_proxy_injection_script
+FAILED tests/test_phase1_phase2.py::TestJSIntegrity::test_generates_verification_script
+FAILED tests/test_phase1_phase2.py::TestTokenHandler::test_generates_monitor_script
+======================== 5 failed, 27 passed in 0.52s =========================

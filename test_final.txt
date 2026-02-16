@@ -1,0 +1,113 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.12, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\sunny\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Sunny\youtubeBot\YoutubeBot
+plugins: anyio-4.12.0
+collecting ... collected 67 items
+
+tests/test_phase1_phase2.py::TestJSIntegrity::test_import FAILED         [  1%]
+tests/test_phase1_phase2.py::TestJSIntegrity::test_generates_automation_cleanup_script PASSED [  2%]
+tests/test_phase1_phase2.py::TestJSIntegrity::test_generates_proxy_injection_script PASSED [  4%]
+tests/test_phase1_phase2.py::TestJSIntegrity::test_generates_verification_script PASSED [  5%]
+tests/test_phase1_phase2.py::TestVMPassthrough::test_import FAILED       [  7%]
+tests/test_phase1_phase2.py::TestVMPassthrough::test_generates_passthrough_script FAILED [  8%]
+tests/test_phase1_phase2.py::TestTokenHandler::test_import FAILED        [ 10%]
+tests/test_phase1_phase2.py::TestTokenHandler::test_generates_monitor_script FAILED [ 11%]
+tests/test_phase1_phase2.py::TestWebGLSpoofer::test_import PASSED        [ 13%]
+tests/test_phase1_phase2.py::TestWebGLSpoofer::test_config_for_windows PASSED [ 14%]
+tests/test_phase1_phase2.py::TestWebGLSpoofer::test_config_for_mac PASSED [ 16%]
+tests/test_phase1_phase2.py::TestWebGLSpoofer::test_generates_js_script PASSED [ 17%]
+tests/test_phase1_phase2.py::TestCanvasSpoofer::test_generates_script_with_seed PASSED [ 19%]
+tests/test_phase1_phase2.py::TestCanvasSpoofer::test_deterministic_seed PASSED [ 20%]
+tests/test_phase1_phase2.py::TestAudioSpoofer::test_generates_script PASSED [ 22%]
+tests/test_phase1_phase2.py::TestNavigatorSpoofer::test_generates_full_script PASSED [ 23%]
+tests/test_phase1_phase2.py::TestScreenSpoofer::test_generates_script PASSED [ 25%]
+tests/test_phase1_phase2.py::TestScreenSpoofer::test_taskbar_height PASSED [ 26%]
+tests/test_phase1_phase2.py::TestFontSpoofer::test_platform_fonts PASSED [ 28%]
+tests/test_phase1_phase2.py::TestFontSpoofer::test_script_generation PASSED [ 29%]
+tests/test_phase1_phase2.py::TestWebRTCSpoofer::test_leak_prevention_script PASSED [ 31%]
+tests/test_phase1_phase2.py::TestWebRTCSpoofer::test_ip_override_script PASSED [ 32%]
+tests/test_phase1_phase2.py::TestHumanDistributions::test_ex_gaussian_positive PASSED [ 34%]
+tests/test_phase1_phase2.py::TestHumanDistributions::test_ex_gaussian_distribution_shape PASSED [ 35%]
+tests/test_phase1_phase2.py::TestHumanDistributions::test_log_normal_positive PASSED [ 37%]
+tests/test_phase1_phase2.py::TestHumanDistributions::test_pareto_delay PASSED [ 38%]
+tests/test_phase1_phase2.py::TestHumanDistributions::test_clustered_timing_count PASSED [ 40%]
+tests/test_phase1_phase2.py::TestHumanDistributions::test_clustered_timing_sorted PASSED [ 41%]
+tests/test_phase1_phase2.py::TestHumanDistributions::test_bezier_curve_endpoints PASSED [ 43%]
+tests/test_phase1_phase2.py::TestHumanDistributions::test_human_speed_profile PASSED [ 44%]
+tests/test_phase1_phase2.py::TestHumanDistributions::test_typing_delays_length PASSED [ 46%]
+tests/test_phase1_phase2.py::TestHumanDistributions::test_scroll_deltas_range PASSED [ 47%]
+tests/test_phase3_phase4.py::TestGeoConsistency::test_import PASSED      [ 49%]
+tests/test_phase3_phase4.py::TestGeoConsistency::test_get_region_known_ip PASSED [ 50%]
+tests/test_phase3_phase4.py::TestGeoConsistency::test_get_region_unknown_ip PASSED [ 52%]
+tests/test_phase3_phase4.py::TestGeoConsistency::test_consistent_profile_has_required_keys PASSED [ 53%]
+tests/test_phase3_phase4.py::TestGeoConsistency::test_us_east_profile_consistency PASSED [ 55%]
+tests/test_phase3_phase4.py::TestGeoConsistency::test_validate_catches_mismatch PASSED [ 56%]
+tests/test_phase3_phase4.py::TestGeoConsistency::test_validate_passes_on_consistent PASSED [ 58%]
+tests/test_phase3_phase4.py::TestTLSFingerprint::test_import PASSED      [ 59%]
+tests/test_phase3_phase4.py::TestTLSFingerprint::test_chrome_args_returns_list PASSED [ 61%]
+tests/test_phase3_phase4.py::TestTLSFingerprint::test_ja3_hash_exists_for_versions PASSED [ 62%]
+tests/test_phase3_phase4.py::TestTLSFingerprint::test_tls_config_has_cipher_suites PASSED [ 64%]
+tests/test_phase3_phase4.py::TestRateLimiter::test_import PASSED         [ 65%]
+tests/test_phase3_phase4.py::TestRateLimiter::test_can_start_session_initially PASSED [ 67%]
+tests/test_phase3_phase4.py::TestRateLimiter::test_blocks_after_limit PASSED [ 68%]
+tests/test_phase3_phase4.py::TestRateLimiter::test_different_ips_independent PASSED [ 70%]
+tests/test_phase3_phase4.py::TestRateLimiter::test_concurrent_limit PASSED [ 71%]
+tests/test_phase3_phase4.py::TestRateLimiter::test_stats PASSED          [ 73%]
+tests/test_phase3_phase4.py::TestSessionScorer::test_import PASSED       [ 74%]
+tests/test_phase3_phase4.py::TestSessionScorer::test_scores_good_session PASSED [ 76%]
+tests/test_phase3_phase4.py::TestSessionScorer::test_scores_bad_session PASSED [ 77%]
+tests/test_phase3_phase4.py::TestSessionScorer::test_recommendations_for_bad_scores PASSED [ 79%]
+tests/test_phase3_phase4.py::TestAnomalyDetector::test_import PASSED     [ 80%]
+tests/test_phase3_phase4.py::TestAnomalyDetector::test_insufficient_data PASSED [ 82%]
+tests/test_phase3_phase4.py::TestAnomalyDetector::test_detects_uniform_watch PASSED [ 83%]
+tests/test_phase3_phase4.py::TestAnomalyDetector::test_clean_varied_sessions PASSED [ 85%]
+tests/test_phase3_phase4.py::TestCommentEngine::test_import PASSED       [ 86%]
+tests/test_phase3_phase4.py::TestCommentEngine::test_generates_unique_comments PASSED [ 88%]
+tests/test_phase3_phase4.py::TestCommentEngine::test_respects_max_length PASSED [ 89%]
+tests/test_phase3_phase4.py::TestCommentEngine::test_categories PASSED   [ 91%]
+tests/test_phase3_phase4.py::TestCommentEngine::test_custom_comments PASSED [ 92%]
+tests/test_phase3_phase4.py::TestConsistencyChecker::test_import PASSED  [ 94%]
+tests/test_phase3_phase4.py::TestConsistencyChecker::test_consistent_fingerprint_passes PASSED [ 95%]
+tests/test_phase3_phase4.py::TestTimingUpgrades::test_random_watch_percentage_range PASSED [ 97%]
+tests/test_phase3_phase4.py::TestTimingUpgrades::test_random_watch_duration PASSED [ 98%]
+tests/test_phase3_phase4.py::TestTimingUpgrades::test_action_schedule_sorted PASSED [100%]
+
+================================== FAILURES ===================================
+_________________________ TestJSIntegrity.test_import _________________________
+tests\test_phase1_phase2.py:15: in test_import
+    from bot.botguard.js_integrity import JSIntegrityManager
+bot\botguard\__init__.py:3: in <module>
+    from .js_integrity import BotGuardIntegrity
+E   ImportError: cannot import name 'BotGuardIntegrity' from 'bot.botguard.js_integrity' (D:\Sunny\youtubeBot\YoutubeBot\tests\..\bot\botguard\js_integrity.py)
+________________________ TestVMPassthrough.test_import ________________________
+tests\test_phase1_phase2.py:45: in test_import
+    from bot.botguard.vm_passthrough import VMPassthrough
+bot\botguard\__init__.py:3: in <module>
+    from .js_integrity import BotGuardIntegrity
+E   ImportError: cannot import name 'BotGuardIntegrity' from 'bot.botguard.js_integrity' (D:\Sunny\youtubeBot\YoutubeBot\tests\..\bot\botguard\js_integrity.py)
+_____________ TestVMPassthrough.test_generates_passthrough_script _____________
+tests\test_phase1_phase2.py:49: in test_generates_passthrough_script
+    from bot.botguard.vm_passthrough import VMPassthrough
+bot\botguard\__init__.py:3: in <module>
+    from .js_integrity import BotGuardIntegrity
+E   ImportError: cannot import name 'BotGuardIntegrity' from 'bot.botguard.js_integrity' (D:\Sunny\youtubeBot\YoutubeBot\tests\..\bot\botguard\js_integrity.py)
+________________________ TestTokenHandler.test_import _________________________
+tests\test_phase1_phase2.py:60: in test_import
+    from bot.botguard.token_handler import TokenHandler
+bot\botguard\__init__.py:3: in <module>
+    from .js_integrity import BotGuardIntegrity
+E   ImportError: cannot import name 'BotGuardIntegrity' from 'bot.botguard.js_integrity' (D:\Sunny\youtubeBot\YoutubeBot\tests\..\bot\botguard\js_integrity.py)
+_______________ TestTokenHandler.test_generates_monitor_script ________________
+tests\test_phase1_phase2.py:64: in test_generates_monitor_script
+    from bot.botguard.token_handler import TokenHandler
+bot\botguard\__init__.py:3: in <module>
+    from .js_integrity import BotGuardIntegrity
+E   ImportError: cannot import name 'BotGuardIntegrity' from 'bot.botguard.js_integrity' (D:\Sunny\youtubeBot\YoutubeBot\tests\..\bot\botguard\js_integrity.py)
+=========================== short test summary info ===========================
+FAILED tests/test_phase1_phase2.py::TestJSIntegrity::test_import - ImportErro...
+FAILED tests/test_phase1_phase2.py::TestVMPassthrough::test_import - ImportEr...
+FAILED tests/test_phase1_phase2.py::TestVMPassthrough::test_generates_passthrough_script
+FAILED tests/test_phase1_phase2.py::TestTokenHandler::test_import - ImportErr...
+FAILED tests/test_phase1_phase2.py::TestTokenHandler::test_generates_monitor_script
+======================== 5 failed, 62 passed in 0.52s =========================

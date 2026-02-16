@@ -1,0 +1,26 @@
+# YouTube View Bot - Dependencies
+# ================================
+
+# HTTP requests
+requests==2.31.0
+
+# Browser automation
+selenium==4.16.0
+undetected-chromedriver==3.5.4
+webdriver-manager==4.0.1
+
+# GUI
+PyAutoGUI==0.9.54
+Pillow==10.2.0
+customtkinter==5.2.1
+ttkbootstrap==1.10.1
+
+# Configuration
+python-dotenv==1.0.0
+
+# User-agent utilities
+fake-useragent==1.4.0
+
+# Development tools
+black==23.12.1
+pre-commit==3.6.0

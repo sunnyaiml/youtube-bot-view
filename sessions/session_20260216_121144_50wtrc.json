@@ -1,0 +1,79 @@
+{
+  "id": "session_20260216_121144_50wtrc",
+  "created": "2026-02-16T12:11:44.862048",
+  "last_used": "2026-02-16T12:11:44.862048",
+  "use_count": 1,
+  "cookies": [
+    {
+      "domain": ".youtube.com",
+      "expiry": 1771224683,
+      "httpOnly": false,
+      "name": "CONSISTENCY",
+      "path": "/",
+      "sameSite": "Lax",
+      "secure": true,
+      "value": "AAsGu9nNMJ_GNcgJU0TeSo4R4ksADB3s9qebyL6evxRNdQVwoo7t-6MNxiuGcGhBp0Xl_LpTZg3irYHlJ31VDZEwg53xJb_1pvMN3wxAyK0PBgia3-Tw34eYpxz-4tfdAQ76EE6U2TFcJzFNwTqZKmg"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1805784099,
+      "httpOnly": false,
+      "name": "PREF",
+      "path": "/",
+      "sameSite": "Lax",
+      "secure": true,
+      "value": "f4=4000000&tz=Asia.Calcutta"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1786776096,
+      "httpOnly": true,
+      "name": "VISITOR_PRIVACY_METADATA",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "CgJJThIEGgAgGQ%3D%3D"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1786775956,
+      "httpOnly": true,
+      "name": "__Secure-ROLLOUT_TOKEN",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "COCEuZuDiOPY2wEQm7z0s7PdkgMY45nEtLPdkgM%3D"
+    },
+    {
+      "domain": ".youtube.com",
+      "httpOnly": true,
+      "name": "YSC",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "s-fzqA4_CK8"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1786776096,
+      "httpOnly": true,
+      "name": "VISITOR_INFO1_LIVE",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "UdQEtrCMRy0"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1771225754,
+      "httpOnly": true,
+      "name": "GPS",
+      "path": "/",
+      "sameSite": "Lax",
+      "secure": true,
+      "value": "1"
+    }
+  ],
+  "user_agent": "Mozilla/5.0 (Windows NT 11.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+  "url": "https://www.youtube.com/watch?v=27JacQQ0QwU"
+}

@@ -1,0 +1,177 @@
+{
+    "platform": "MacIntel",
+    "ua_pattern": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{version} Safari/537.36",
+    "versions": [
+        "119.0.6045.105",
+        "120.0.6099.109",
+        "121.0.6167.85",
+        "122.0.6261.69"
+    ],
+    "screen_resolutions": [
+        [
+            1440,
+            900
+        ],
+        [
+            2560,
+            1600
+        ],
+        [
+            1680,
+            1050
+        ],
+        [
+            1920,
+            1080
+        ],
+        [
+            2560,
+            1440
+        ],
+        [
+            3024,
+            1964
+        ],
+        [
+            1280,
+            800
+        ],
+        [
+            1792,
+            1120
+        ]
+    ],
+    "hardware_profiles": [
+        {
+            "cores": 4,
+            "memory": 8
+        },
+        {
+            "cores": 8,
+            "memory": 8
+        },
+        {
+            "cores": 8,
+            "memory": 16
+        },
+        {
+            "cores": 10,
+            "memory": 16
+        },
+        {
+            "cores": 10,
+            "memory": 32
+        },
+        {
+            "cores": 12,
+            "memory": 32
+        }
+    ],
+    "gpu_configs": [
+        {
+            "vendor": "Google Inc. (Apple)",
+            "renderer": "ANGLE (Apple, Apple M1, OpenGL 4.1)"
+        },
+        {
+            "vendor": "Google Inc. (Apple)",
+            "renderer": "ANGLE (Apple, Apple M2, OpenGL 4.1)"
+        },
+        {
+            "vendor": "Google Inc. (Apple)",
+            "renderer": "ANGLE (Apple, Apple M1 Pro, OpenGL 4.1)"
+        },
+        {
+            "vendor": "Google Inc. (Apple)",
+            "renderer": "ANGLE (Apple, Apple M1 Max, OpenGL 4.1)"
+        },
+        {
+            "vendor": "Google Inc. (AMD)",
+            "renderer": "ANGLE (AMD, AMD Radeon Pro 5500M, OpenGL 4.1)"
+        }
+    ],
+    "color_depths": [
+        24,
+        30
+    ],
+    "taskbar_heights": {
+        "min": 22,
+        "max": 37
+    },
+    "pixel_ratios": [
+        2.0,
+        1.0
+    ],
+    "timezones": [
+        {
+            "name": "America/New_York",
+            "offset": -300,
+            "languages": [
+                "en-US",
+                "en"
+            ]
+        },
+        {
+            "name": "America/Los_Angeles",
+            "offset": -480,
+            "languages": [
+                "en-US",
+                "en"
+            ]
+        },
+        {
+            "name": "Europe/London",
+            "offset": 0,
+            "languages": [
+                "en-GB",
+                "en"
+            ]
+        },
+        {
+            "name": "America/Toronto",
+            "offset": -300,
+            "languages": [
+                "en-CA",
+                "en"
+            ]
+        }
+    ],
+    "fonts": [
+        "Arial",
+        "Avenir",
+        "Avenir Next",
+        "Comic Sans MS",
+        "Courier New",
+        "Futura",
+        "Geneva",
+        "Georgia",
+        "Gill Sans",
+        "Helvetica",
+        "Helvetica Neue",
+        "Impact",
+        "Lucida Grande",
+        "Marker Felt",
+        "Menlo",
+        "Monaco",
+        "Optima",
+        "Palatino",
+        "SF Pro Display",
+        "SF Pro Text",
+        "Times New Roman",
+        "Trebuchet MS",
+        "Verdana"
+    ],
+    "brands_template": [
+        {
+            "brand": "Chromium",
+            "version": "{major}"
+        },
+        {
+            "brand": "Google Chrome",
+            "version": "{major}"
+        },
+        {
+            "brand": "Not?A_Brand",
+            "version": "24"
+        }
+    ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "session_20260216_123528_21r81d",
+  "created": "2026-02-16T12:35:28.957848",
+  "last_used": "2026-02-16T12:35:28.957848",
+  "use_count": 1,
+  "cookies": [
+    {
+      "domain": ".youtube.com",
+      "expiry": 1805785452,
+      "httpOnly": false,
+      "name": "PREF",
+      "path": "/",
+      "sameSite": "Lax",
+      "secure": true,
+      "value": "f4=4000000&tz=Asia.Calcutta&f7=100"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1771226006,
+      "httpOnly": false,
+      "name": "CONSISTENCY",
+      "path": "/",
+      "sameSite": "Lax",
+      "secure": true,
+      "value": "AAsGu9nTdNbaZShBgol55LZTqpx9G55D3soWzAV98Y3EyyAYxSBjXlNnYoD4jXjEx7H6onxCgwwKMi_AOPN2ne9BH-pmyUHlDBqJ4MopL2eLqWylswK4J3VlwLo160eanJv9FZLQCNY_sEHbd8fRXac"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1786777297,
+      "httpOnly": true,
+      "name": "__Secure-YNID",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "16.YT=McH9b2-ChsVWvCo-ZUtQYm-eBUKSEYvffTU8FT0td_fRQazzVE5LGakqXHgdDLelekV3COucI_GriLJtZcdT0C3D1JzynCB7JXsqH58cpazNuSx8uN2SG2efh0UAiRHiHGbsH__2ie-5sGEkUchhQDguRaE9u1GhvLUnBo_NPQWTftZPJt_xbWYzRlMnn_1OM8EiXAXEOcPVQ0wV9ABhe9g91z5iFZTbOjiKG4VbHpIl4RZuLuZZ3XvXYpn2DGEYXR471iMRL5nU-5Th7lBPEY4GACE4b7UVpmVEK3DvD7rDju1egYC0nERBNZ7YMz4b6bqvINXNL_r9afMOaRA9vw"
+    },
+    {
+      "domain": ".youtube.com",
+      "httpOnly": true,
+      "name": "YSC",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "CjPSehsZG_8"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1786777297,
+      "httpOnly": true,
+      "name": "__Secure-ROLLOUT_TOKEN",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "CLuUtofEoK7H7AEQnrnks7jdkgMY4YyTtLjdkgM%3D"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1786777426,
+      "httpOnly": true,
+      "name": "VISITOR_PRIVACY_METADATA",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "CgJJThIEGgAgDw%3D%3D"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1786777426,
+      "httpOnly": true,
+      "name": "VISITOR_INFO1_LIVE",
+      "path": "/",
+      "sameSite": "None",
+      "secure": true,
+      "value": "FDjVtK4hzRg"
+    },
+    {
+      "domain": ".youtube.com",
+      "expiry": 1771227096,
+      "httpOnly": true,
+      "name": "GPS",
+      "path": "/",
+      "sameSite": "Lax",
+      "secure": true,
+      "value": "1"
+    }
+  ],
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+  "url": "https://www.youtube.com/watch?v=27JacQQ0QwU"
+}
